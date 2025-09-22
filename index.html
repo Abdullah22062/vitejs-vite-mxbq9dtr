@@ -1,0 +1,81 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+
+export default function PatientMonitoringApp() {
+  const [loggedIn, setLoggedIn] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleLogin = (e) => {
+    e.preventDefault();
+    if (email && password) {
+      setLoggedIn(true);
+    }
+  };
+
+  return (
+    <div className="flex items-center justify-center min-h-screen bg-gray-100">
+      {!loggedIn ? (
+        <Card className="w-[350px] shadow-lg p-6">
+          <h2 className="text-xl font-bold text-center mb-4">Login</h2>
+          <form onSubmit={handleLogin} className="flex flex-col gap-4">
+            <Input
+              type="email"
+              placeholder="Email ID"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+            <Input
+              type="password"
+              placeholder="Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
+            <Button type="submit" className="w-full">Login</Button>
+          </form>
+        </Card>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-4/5">
+          <Card className="shadow-md">
+            <CardContent className="p-4">
+              <h3 className="text-lg font-semibold">Heart Rate</h3>
+              <p className="text-2xl text-red-500">82 bpm</p>
+            </CardContent>
+          </Card>
+
+          <Card className="shadow-md">
+            <CardContent className="p-4">
+              <h3 className="text-lg font-semibold">SpO₂</h3>
+              <p className="text-2xl text-blue-500">97%</p>
+            </CardContent>
+          </Card>
+
+          <Card className="shadow-md">
+            <CardContent className="p-4">
+              <h3 className="text-lg font-semibold">Temperature</h3>
+              <p className="text-2xl text-yellow-500">37.2 °C</p>
+            </CardContent>
+          </Card>
+
+          <Card className="shadow-md">
+            <CardContent className="p-4">
+              <h3 className="text-lg font-semibold">Respiration Rate</h3>
+              <p className="text-2xl text-green-500">18 / min</p>
+            </CardContent>
+          </Card>
+
+          <Card className="shadow-md">
+            <CardContent className="p-4">
+              <h3 className="text-lg font-semibold">Blood Pressure</h3>
+              <p className="text-2xl text-purple-500">120/80 mmHg</p>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+    </div>
+  );
+}
